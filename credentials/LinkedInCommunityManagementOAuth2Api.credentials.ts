@@ -1,15 +1,17 @@
 import type { Icon, ICredentialType, INodeProperties } from 'n8n-workflow';
 
-export class GithubIssuesOAuth2Api implements ICredentialType {
-	name = 'githubIssuesOAuth2Api';
+const scopes = ['w_member_social', 'w_organization_social', 'r_basicprofile'];
+
+export class LinkedInCommunityManagementOAuth2Api implements ICredentialType {
+	name = 'linkedInCommunityManagementOAuth2Api';
 
 	extends = ['oAuth2Api'];
 
-	displayName = 'GitHub Issues OAuth2 API';
+	displayName = 'LinkedIn Community Management OAuth2 API';
 
-	icon: Icon = { light: 'file:../icons/github.svg', dark: 'file:../icons/github.dark.svg' };
+	icon: Icon = { light: 'file:../icons/linkedin.svg', dark: 'file:../icons/linkedin.dark.svg' };
 
-	documentationUrl = 'https://docs.github.com/en/apps/oauth-apps';
+	documentationUrl = 'https://docs.n8n.io/integrations/builtin/credentials/linkedin/';
 
 	properties: INodeProperties[] = [
 		{
@@ -22,21 +24,21 @@ export class GithubIssuesOAuth2Api implements ICredentialType {
 			displayName: 'Authorization URL',
 			name: 'authUrl',
 			type: 'hidden',
-			default: 'https://github.com/login/oauth/authorize',
+			default: 'https://www.linkedin.com/oauth/v2/authorization',
 			required: true,
 		},
 		{
 			displayName: 'Access Token URL',
 			name: 'accessTokenUrl',
 			type: 'hidden',
-			default: 'https://github.com/login/oauth/access_token',
+			default: 'https://www.linkedin.com/oauth/v2/accessToken',
 			required: true,
 		},
 		{
 			displayName: 'Scope',
 			name: 'scope',
 			type: 'hidden',
-			default: 'repo',
+			default: scopes.join(' '),
 		},
 		{
 			displayName: 'Auth URI Query Parameters',
@@ -48,7 +50,7 @@ export class GithubIssuesOAuth2Api implements ICredentialType {
 			displayName: 'Authentication',
 			name: 'authentication',
 			type: 'hidden',
-			default: 'header',
+			default: 'body',
 		},
 	];
 }

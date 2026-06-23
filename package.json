@@ -1,19 +1,21 @@
 {
-	"name": "n8n-nodes-<...>",
+	"name": "n8n-nodes-lfrank-linkedin-fixed",
 	"version": "0.1.0",
-	"description": "",
+	"description": "n8n community node to create LinkedIn posts (text, article, or image) on behalf of a person or organization.",
 	"license": "MIT",
-	"homepage": "",
+	"homepage": "https://github.com/SilentKernel/n8n-nodes-lfrank-linkedin-fixed#readme",
 	"keywords": [
-		"n8n-community-node-package"
+		"n8n-community-node-package",
+		"n8n",
+		"linkedin"
 	],
 	"author": {
-		"name": "",
-		"email": ""
+		"name": "Ludovic Frank",
+		"email": "contact@developpeur-freelance.io"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/<...>/n8n-nodes-<...>.git"
+		"url": "git+https://github.com/SilentKernel/n8n-nodes-lfrank-linkedin-fixed.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -31,17 +33,16 @@
 		"n8nNodesApiVersion": 1,
 		"strict": true,
 		"credentials": [
-			"dist/credentials/GithubIssuesApi.credentials.js",
-			"dist/credentials/GithubIssuesOAuth2Api.credentials.js"
+			"dist/credentials/LinkedInOAuth2Api.credentials.js",
+			"dist/credentials/LinkedInCommunityManagementOAuth2Api.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/GithubIssues/GithubIssues.node.js",
-			"dist/nodes/Example/Example.node.js"
+			"dist/nodes/LinkedIn/LinkedIn.node.js"
 		]
 	},
 	"devDependencies": {
 		"@n8n/node-cli": "*",
-		"eslint": "9.39.4",
+		"eslint": "9.29.0",
 		"prettier": "3.8.3",
 		"release-it": "20.2.0",
 		"typescript": "5.9.3"
