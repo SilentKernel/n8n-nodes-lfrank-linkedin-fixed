@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-lfrank-linkedin-fixed",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "n8n community node to create LinkedIn posts (text, article, or image) on behalf of a person or organization.",
 	"license": "MIT",
 	"homepage": "https://github.com/SilentKernel/n8n-nodes-lfrank-linkedin-fixed#readme",
